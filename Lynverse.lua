@@ -1141,8 +1141,10 @@ SMODS.Joker {
 	loc_txt = {
 		name = 'Cloud Lyn',
 		text = {
-			"Earn {C:money}$#1#{} per empty {C:attention}Joker",
-			"slot at end of round"
+			"Earn {C:money}$#1#{} per",
+			"empty {C:attention}Joker slot",
+			"{s:0.8}Cloud Lyn included",
+			"at end of round"
 		},
 		unlock = {
 			"Reach Ante level {C:attention}2{}",
@@ -1170,9 +1172,7 @@ SMODS.Joker {
 	end,
 	calc_dollar_bonus = function(self, card)
 		local empty = (G.jokers.config.card_limit - #G.jokers.cards)
-		if empty > 0 then
-			return (card.ability.extra.money * empty)
-		end
+		return (card.ability.extra.money * ((empty or 0) + 1))
 	end
 }
 
