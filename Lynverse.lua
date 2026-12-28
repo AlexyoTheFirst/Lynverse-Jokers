@@ -178,7 +178,7 @@ SMODS.Joker {
 		name = 'MD-17801',
 		text = {
 			"When another {C:attention}Joker{} or",
-			"consumeable are sold,",
+			"consumable are sold,",
 			"this gains {C:mult}+#1#{} or",
 			"{C:mult}+#2#{} Mult, respectively",
 			"{C:inactive}(Currently {C:mult}+#3#{C:inactive} Mult){}"
