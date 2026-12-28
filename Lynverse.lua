@@ -30,6 +30,7 @@ SMODS.ObjectType({
 		j_lynverse_troll_lyn = true,
 		j_lynverse_beatblock_lyn = true,
 		j_lynverse_future_lyn = true,
+		j_lynverse_cloud_lyn = true,
 		j_lynverse_merla = true,
 		j_lynverse_wax_lyn = true,
 		j_lynverse_scientist_lyn = true,
@@ -789,7 +790,7 @@ SMODS.Joker {
 	cost = 5,
 	update = function(self, card, dt)
 		if G.STAGE == G.STAGES.RUN then
-			card.ability.extra.curr_chips = (G.jokers.config.card_limit - #G.jokers.cards) * card.ability.extra.bonus
+			card.ability.extra.curr_chips = (((G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_stencil", true) + #SMODS.find_card("j_lynverse_cloud_lyn", true)) * card.ability.extra.bonus) or 0
 		else
 			card.ability.extra.curr_chips = 0
 		end
@@ -797,7 +798,7 @@ SMODS.Joker {
 	calculate = function(self, card, context)
 		if
 			context.joker_main and
-			(G.jokers.config.card_limit - #G.jokers.cards) > 0
+			card.ability.extra.curr_chips > 0
 		then
 			return {
 				chips = card.ability.extra.curr_chips,
@@ -1143,8 +1144,9 @@ SMODS.Joker {
 		text = {
 			"Earn {C:money}$#1#{} per",
 			"empty {C:attention}Joker slot",
-			"{s:0.8}Cloud Lyn included",
-			"at end of round"
+			--"{s:0.8}Cloud Lyn included",
+			"at end of round",
+			"{C:inactive}(Self counts as empty)"
 		},
 		unlock = {
 			"Reach Ante level {C:attention}2{}",
@@ -1171,8 +1173,9 @@ SMODS.Joker {
 		end
 	end,
 	calc_dollar_bonus = function(self, card)
-		local empty = (G.jokers.config.card_limit - #G.jokers.cards)
-		return (card.ability.extra.money * ((empty or 0) + 1))
+		--local empty = (G.jokers.config.card_limit - #G.jokers.cards)
+		--return (card.ability.extra.money * ((empty or 0) + 1))
+		return ((G.jokers.config.card_limit - #G.jokers.cards) + #SMODS.find_card("j_stencil", true) + #SMODS.find_card("j_lynverse_cloud_lyn", true)) * card.ability.extra.money
 	end
 }
 
